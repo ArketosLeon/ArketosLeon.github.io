@@ -721,4 +721,14 @@
   } else {
     reveals.forEach((el) => el.classList.add('visible'));
   }
+
+  // ===== 10. CONTADOR VIVO NO REEL DE WEBSITE =====
+  const liveLeadsEl = document.getElementById('live-leads');
+  if (liveLeadsEl) {
+    let count = 28;
+    setInterval(() => {
+      count = count >= 34 ? 28 : count + 1;
+      liveLeadsEl.textContent = `+${count}`;
+    }, 3200);
+  }
 })();
