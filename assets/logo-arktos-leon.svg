@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" fill="none" role="img" aria-label="Emblema Executivo Arktos Leon">
+  <defs>
+    <!-- ARKTOS (TI / Engenharia): Prata-titânio & Azul Tech -->
+    <linearGradient id="arktosGrad" x1="40" y1="20" x2="120" y2="145" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#93C5FD"/>
+      <stop offset="48%" stop-color="#3B82F6"/>
+      <stop offset="100%" stop-color="#1E3A8A"/>
+    </linearGradient>
+    <linearGradient id="arktosRing" x1="20" y1="25" x2="120" y2="145" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#60A5FA"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+
+    <!-- LEON (Comercial / Estratégia): Ouro Executivo Escovado -->
+    <linearGradient id="leonGrad" x1="120" y1="18" x2="200" y2="145" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FDE68A"/>
+      <stop offset="45%" stop-color="#E0AD2E"/>
+      <stop offset="100%" stop-color="#9A6B12"/>
+    </linearGradient>
+    <linearGradient id="leonRing" x1="120" y1="18" x2="215" y2="140" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F5D061"/>
+      <stop offset="100%" stop-color="#B47B17"/>
+    </linearGradient>
+
+    <filter id="softGlow" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur stdDeviation="2.2" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Circuitos de TI (Lado Esquerdo — Arktos) -->
+  <g stroke="#60A5FA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9">
+    <path d="M54 68 H30 L22 76 H12"/>
+    <circle cx="9" cy="76" r="3" fill="#0B152C" stroke="#93C5FD" stroke-width="1.8"/>
+    <path d="M52 84 H26 L18 92 H15"/>
+    <circle cx="12" cy="92" r="2.8" fill="#0B152C" stroke="#60A5FA" stroke-width="1.8"/>
+    <path d="M58 98 H36 L36 112"/>
+    <circle cx="36" cy="115" r="2.8" fill="#0B152C" stroke="#60A5FA" stroke-width="1.8"/>
+  </g>
+
+  <!-- Linhas de Expansão Comercial (Lado Direito — Leon) -->
+  <g stroke="#E0AD2E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9">
+    <path d="M186 68 H210 L218 60 H228"/>
+    <circle cx="231" cy="60" r="3" fill="#0B152C" stroke="#FDE68A" stroke-width="1.8"/>
+    <path d="M188 84 H214 L222 76 H226"/>
+    <circle cx="229" cy="76" r="2.8" fill="#0B152C" stroke="#E0AD2E" stroke-width="1.8"/>
+    <path d="M182 98 H204 L204 112"/>
+    <circle cx="204" cy="115" r="2.8" fill="#0B152C" stroke="#E0AD2E" stroke-width="1.8"/>
+  </g>
+
+  <!-- Anel Executivo Bipartido (Esquerda TI / Direita Comercial) -->
+  <path d="M117 16 A64 64 0 0 0 117 144" stroke="url(#arktosRing)" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M123 16 A64 64 0 0 1 123 144" stroke="url(#leonRing)" stroke-width="4.5" stroke-linecap="round"/>
+
+  <!-- Eixo Central Sutil -->
+  <line x1="120" y1="22" x2="120" y2="138" stroke="rgba(255,255,255,0.16)" stroke-width="1" stroke-dasharray="3 3"/>
+
+  <!-- METADE ESQUERDA: ARKTOS (Urso Geométrico — Engenharia & TI) -->
+  <g fill="url(#arktosGrad)" filter="url(#softGlow)">
+    <!-- Orelha do urso -->
+    <path d="M84 44 C76 38 66 43 66 53 C66 60 72 64 76 64 C77 56 80 49 84 44 Z"/>
+    <!-- Cabeça e mandíbula geométrica do urso -->
+    <path d="M117 38 C100 38 86 46 79 60 C72 73 71 89 78 103 C84 115 99 124 117 132 L117 115 L108 109 L117 104 L117 95 L107 95 L104 89 L117 84 L117 75 L96 67 L117 69 Z"/>
+    <!-- Olho tech preciso -->
+    <polygon points="94,71 109,75 106,80 96,76" fill="#E0F2FE"/>
+  </g>
+
+  <!-- METADE DIREITA: LEON (Leão Geométrico — Comercial & Liderança) -->
+  <g fill="url(#leonGrad)" filter="url(#softGlow)">
+    <!-- Juba estilizada em lâminas executivas -->
+    <path d="M123 28 C139 27 154 36 164 50 C152 45 141 44 131 48 C147 47 163 56 171 71 C158 65 147 64 137 68 C153 68 167 79 170 95 C159 87 148 85 138 88 C151 92 160 103 159 117 C148 109 138 106 128 108 L123 132 L123 115 L132 109 L123 104 L123 95 L133 95 L136 89 L123 84 L123 75 L144 67 L123 69 Z"/>
+    <!-- Olho dourado luminoso -->
+    <polygon points="146,71 131,75 134,80 144,76" fill="#FEF3C7"/>
+  </g>
+</svg>
