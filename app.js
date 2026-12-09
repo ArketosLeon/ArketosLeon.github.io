@@ -252,16 +252,16 @@
       ]
     },
     dono: {
-      title: 'Painel do Dono · Resumo Executivo',
-      status: 'relatório automático no celular',
+      title: 'Painel do Dono · Controle Total',
+      status: 'vendas, equipe e caixa no celular',
       messages: [
-        { dir: 'in', text: 'resumo semana' },
-        { dir: 'out', text: 'Resumo da Semana:\n• 142 atendimentos feitos pela IA (24h)\n• 68 agendamentos confirmados\n• Taxa de faltas caiu para 4%\n• Ocupação próximos 7 dias: 86%' }
+        { dir: 'in', text: 'quem vendeu mais essa semana?' },
+        { dir: 'out', text: 'Ranking da Semana (Total R$ 28.450):\n1. IA 24h (noite/fds): 41 vendas · R$ 11.200\n2. Camila R.: 34 vendas · R$ 9.850\n3. Rafael M.: 25 vendas · R$ 7.400' }
       ],
       quick: [
-        { label: 'Ocupação 7 dias', reply: 'Seg 92% · Ter 88% · Qua 95% · Qui 80% · Sex 76%. Quarta já está com fila de espera.' },
-        { label: 'Leads quentes', reply: '5 clientes pediram orçamento de pacote hoje. Contatos priorizados para fechamento.' },
-        { label: 'Status da IA', reply: '100% online. Tempo médio: 3,2s. Zero mensagens sem resposta nas últimas 24h.' }
+        { label: 'Como está o mês?', reply: 'Faturamento +34% vs mês passado. 94 vendas aconteceram fora do horário comercial graças à IA 24h.' },
+        { label: 'Quem responde mais rápido?', reply: 'IA 24h: 3,1s · Camila: 4 min · Rafael: 9 min. Zero clientes ficaram sem resposta hoje.' },
+        { label: 'Pendências de hoje', reply: 'Tudo em dia! 18 agendamentos confirmados e planilhas sincronizadas sem nenhum erro.' }
       ]
     }
   };
@@ -521,32 +521,28 @@
   // ===== 7. FAQ DINÂMICO =====
   const FAQ_ITEMS = [
     [
-      'Preciso trocar o número de WhatsApp ou o sistema que já uso?',
-      'Não. Conectamos diretamente no WhatsApp, na agenda e nas ferramentas que sua empresa já utiliza, sem parar sua operação.'
+      'Quanto custa para começar?',
+      'Temos planos a partir de R$ 100/mês para automação no WhatsApp. Para projetos com IA avançada, painel do dono, sites ou aplicativos, você testa uma demonstração grátis e recebe a proposta clara por escrito.'
     ],
     [
-      'Vocês desenvolvem apenas WhatsApp ou também sites e aplicativos?',
-      'Entregamos as 4 frentes: atendimento 24h com IA no WhatsApp, automações de rotina, websites de alta conversão e aplicativos sob medida (Android e iOS).'
+      'Como eu acompanho quem vende mais e como está meu negócio?',
+      'Você recebe um painel simples e resumos direto no WhatsApp mostrando faturamento, vendas por pessoa da equipe, atendimentos feitos pela IA 24h e taxa de conversão.'
     ],
     [
-      'A IA pode responder algo errado para o meu cliente?',
-      'Ela responde apenas com base nas regras, preços e informações aprovadas por você. Em qualquer dúvida fora do padrão ou negociação sensível, transfere imediatamente para sua equipe.'
+      'Minha equipe usa planilhas hoje. Como a automação ajuda?',
+      'Conectamos seu WhatsApp, agenda e planilhas para os dados serem preenchidos sozinhos — acabando com digitação manual, esquecimentos e erros humanos.'
     ],
     [
-      'Quanto custa e como funciona a proposta?',
-      'O valor depende do porte e da solução escolhida. Primeiro apresentamos uma demonstração gratuita personalizada para o seu negócio e enviamos a proposta clara por escrito.'
+      'Tenho uma ideia de aplicativo, mas não entendo de tecnologia. Vocês fazem tudo?',
+      'Sim! Você explica sua ideia em uma conversa simples. Nós desenhamos o protótipo para você ver no celular, desenvolvemos e publicamos o aplicativo pronto.'
     ],
     [
-      'Qual o prazo para colocar no ar?',
-      'Fluxos de WhatsApp 24h e landing pages entram no ar em poucos dias. Sistemas web e aplicativos sob medida seguem cronograma detalhado na proposta.'
+      'Preciso trocar meu número de WhatsApp ou sistema atual?',
+      'Não. Integramos no WhatsApp e nas ferramentas que você já usa hoje, sem parar sua operação.'
     ],
     [
-      'Como funciona a segurança dos dados e a LGPD?',
-      'Seguimos integralmente a LGPD com acesso restrito. Para empresas que exigem sigilo máximo, implantamos IA local e privada rodando na própria máquina ou servidor do cliente.'
-    ],
-    [
-      'Vocês acompanham depois da entrega?',
-      'Sim. A engenharia (Arktos) monitora estabilidade e atualizações, enquanto o time comercial (Leon) ajuda a refinar respostas e melhorar sua taxa de conversão.'
+      'Meus dados e os dos meus clientes ficam seguros?',
+      'Sim, seguimos a LGPD com acesso restrito. Para empresas que precisam de sigilo máximo, também implantamos IA local rodando na própria estrutura do cliente.'
     ]
   ];
 
