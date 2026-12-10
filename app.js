@@ -732,68 +732,92 @@
     }, 3200);
   }
 
-  // ===== 11. TRANSFORMAÇÃO SINCRONIZADA COM A BARRA (0% -> 100%) =====
-  const morphReels = [...document.querySelectorAll('.morph-reel')];
-  if (morphReels.length) {
+  // ===== 11. MONTAGEM PEÇA POR PEÇA SINCRONIZADA COM A BARRA (0% -> 100%) =====
+  const buildReels = [...document.querySelectorAll('.build-reel')];
+  if (buildReels.length) {
     const prefersReduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const CYCLE_MS = 6800; // 4.6s carregando 0->100% + 2.2s exibindo 100% pronto
-    const BUILD_MS = 4600;
+    const CYCLE_MS = 7000; // 4.8s montando peça por peça + 2.2s pronto 100%
+    const BUILD_MS = 4800;
 
-    const states = morphReels.map((el, idx) => {
-      const media = el.querySelector('.morph-media');
+    const states = buildReels.map((el, idx) => {
+      const stage = el.querySelector('.build-stage');
       const statusEl = el.querySelector('.morph-status');
       const pctEl = el.querySelector('.morph-pct');
+      const pieces = [...el.querySelectorAll('.piece')].map((p) => ({
+        el: p,
+        start: Number(p.dataset.start || 0),
+        span: Number(p.dataset.span || 0.32),
+        dx: Number(p.dataset.dx || 0),
+        dy: Number(p.dataset.dy || 0),
+        rot: Number(p.dataset.rot || 0)
+      }));
+
       const state = {
         el,
         statusEl,
         pctEl,
-        startLabel: el.dataset.labelStart || 'CONSTRUINDO...',
+        pieces,
+        startLabel: el.dataset.labelStart || 'MONTANDO...',
         endLabel: el.dataset.labelEnd || 'PRONTO ✓',
-        offset: idx * 1400,
+        offset: idx * 1500,
         manualPct: null
       };
 
-      if (media) {
-        media.addEventListener('pointermove', (e) => {
-          const r = media.getBoundingClientRect();
+      if (stage) {
+        stage.addEventListener('pointermove', (e) => {
+          const r = stage.getBoundingClientRect();
           const ratio = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
           state.manualPct = ratio * 100;
         });
-        media.addEventListener('pointerleave', () => {
+        stage.addEventListener('pointerleave', () => {
           state.manualPct = null;
         });
       }
       return state;
     });
 
-    const applyPct = (st, pct) => {
+    const applyBuild = (st, pct) => {
       const clamped = Math.max(0, Math.min(100, pct));
+      const prog = clamped / 100;
       const rounded = Math.round(clamped);
+
       st.el.style.setProperty('--p', `${clamped.toFixed(2)}%`);
-      st.el.style.setProperty('--laser-op', clamped > 1 && clamped < 99.5 ? '1' : '0');
       if (st.pctEl) st.pctEl.textContent = `${rounded}%`;
+
+      st.pieces.forEach((p) => {
+        const raw = Math.max(0, Math.min(1, (prog - p.start) / p.span));
+        // Ease out cubic para encaixe suave e físico
+        const k = 1 - Math.pow(1 - raw, 3);
+        const rem = 1 - k;
+        const tx = (p.dx * rem).toFixed(1);
+        const ty = (p.dy * rem).toFixed(1);
+        const rot = (p.rot * rem).toFixed(1);
+        const sc = (0.86 + 0.14 * k).toFixed(3);
+        p.el.style.transform = `translate3d(${tx}px, ${ty}px, 0) rotate(${rot}deg) scale(${sc})`;
+        p.el.style.opacity = (0.45 + 0.55 * k).toFixed(2);
+        p.el.classList.toggle('snapped', raw >= 0.92);
+      });
+
       const done = rounded >= 98;
       st.el.classList.toggle('is-done', done);
       if (st.statusEl) st.statusEl.textContent = done ? st.endLabel : st.startLabel;
     };
 
     if (prefersReduced) {
-      states.forEach((st) => applyPct(st, 100));
+      states.forEach((st) => applyBuild(st, 100));
     } else {
       const tick = (now) => {
         states.forEach((st) => {
           if (st.manualPct !== null) {
-            applyPct(st, st.manualPct);
+            applyBuild(st, st.manualPct);
             return;
           }
           const t = (now + st.offset) % CYCLE_MS;
           let pct = 100;
           if (t < BUILD_MS) {
-            const x = t / BUILD_MS;
-            // Curva suave (easeInOutCubic) para a transformação parecer vídeo fluido
-            pct = (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2) * 100;
+            pct = (t / BUILD_MS) * 100;
           }
-          applyPct(st, pct);
+          applyBuild(st, pct);
         });
         requestAnimationFrame(tick);
       };
