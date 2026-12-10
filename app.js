@@ -731,4 +731,73 @@
       liveLeadsEl.textContent = `+${count}`;
     }, 3200);
   }
+
+  // ===== 11. TRANSFORMAÇÃO SINCRONIZADA COM A BARRA (0% -> 100%) =====
+  const morphReels = [...document.querySelectorAll('.morph-reel')];
+  if (morphReels.length) {
+    const prefersReduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const CYCLE_MS = 6800; // 4.6s carregando 0->100% + 2.2s exibindo 100% pronto
+    const BUILD_MS = 4600;
+
+    const states = morphReels.map((el, idx) => {
+      const media = el.querySelector('.morph-media');
+      const statusEl = el.querySelector('.morph-status');
+      const pctEl = el.querySelector('.morph-pct');
+      const state = {
+        el,
+        statusEl,
+        pctEl,
+        startLabel: el.dataset.labelStart || 'CONSTRUINDO...',
+        endLabel: el.dataset.labelEnd || 'PRONTO ✓',
+        offset: idx * 1400,
+        manualPct: null
+      };
+
+      if (media) {
+        media.addEventListener('pointermove', (e) => {
+          const r = media.getBoundingClientRect();
+          const ratio = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+          state.manualPct = ratio * 100;
+        });
+        media.addEventListener('pointerleave', () => {
+          state.manualPct = null;
+        });
+      }
+      return state;
+    });
+
+    const applyPct = (st, pct) => {
+      const clamped = Math.max(0, Math.min(100, pct));
+      const rounded = Math.round(clamped);
+      st.el.style.setProperty('--p', `${clamped.toFixed(2)}%`);
+      st.el.style.setProperty('--laser-op', clamped > 1 && clamped < 99.5 ? '1' : '0');
+      if (st.pctEl) st.pctEl.textContent = `${rounded}%`;
+      const done = rounded >= 98;
+      st.el.classList.toggle('is-done', done);
+      if (st.statusEl) st.statusEl.textContent = done ? st.endLabel : st.startLabel;
+    };
+
+    if (prefersReduced) {
+      states.forEach((st) => applyPct(st, 100));
+    } else {
+      const tick = (now) => {
+        states.forEach((st) => {
+          if (st.manualPct !== null) {
+            applyPct(st, st.manualPct);
+            return;
+          }
+          const t = (now + st.offset) % CYCLE_MS;
+          let pct = 100;
+          if (t < BUILD_MS) {
+            const x = t / BUILD_MS;
+            // Curva suave (easeInOutCubic) para a transformação parecer vídeo fluido
+            pct = (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2) * 100;
+          }
+          applyPct(st, pct);
+        });
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }
+  }
 })();
