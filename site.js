@@ -2,7 +2,7 @@
   'use strict';
 
   // ===== CONFIGURAÇÕES REAIS ARKTOS LEON =====
-  const WHATSAPP = '5511970742631';
+  const WHATSAPP = '5511945317350';
   const EMAIL = 'arktos.leon.ia@gmail.com';
   const EVT_URL = 'https://rotbtpqkysoolsauexhg.supabase.co/functions/v1/evento';
   const LEAD_URL = 'https://rotbtpqkysoolsauexhg.supabase.co/functions/v1/lead';
