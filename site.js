@@ -307,7 +307,7 @@
       <div class="p-kpis">
         <div class="p-kpi"><small>Vendas hoje</small><strong>R$ 4.180</strong> <span class="up">+18%</span></div>
         <div class="p-kpi"><small>Sem resposta</small><strong>23</strong> <span class="down">perdidas</span></div>
-        <div class="p-kpi"><small>Top vendedor</small><strong>Juliana</strong></div>
+        <div class="p-kpi"><small>Top vendedor</small><strong>Aira</strong></div>
       </div>
       <p class="p-alerta">Às 19h chegam 3x mais mensagens, e ninguém está atendendo.</p>
       <div class="p-graf">${barras}<span style="left:12px">8h</span><span style="left:50%">14h</span><span style="right:12px">20h</span></div>`;

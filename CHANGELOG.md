@@ -3,6 +3,8 @@
 ## [2.0.2] - 2026-12-10
 ### Corrigido
 - Botão do cabeçalho aparecia como "Demo nstração grátis" no computador.
+### Alterado
+- Nome de exemplo "Juliana" trocado por "Aira" no painel do hero e no ranking.
 
 ## [2.0.1] - 2026-12-10
 ### Alterado
