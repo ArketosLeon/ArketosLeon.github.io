@@ -1,0 +1,24 @@
+# Changelog
+
+## [2.0.0] - 2026-12-10
+Redesign completo do site, focado em clareza (regra dos 5 segundos) e interatividade.
+
+### Novo
+- Hero "lanterna": painel desfocado que fica nítido onde o visitante passa o dedo ou o mouse.
+- Calculadora "Quanto dinheiro escapa sem resposta?" com a conta aberta na tela.
+- Interruptor "No escuro x Com visão": planilha bagunçada vira painel do dono (mais vendidos, ranking, encalhados).
+- Mapa de calor clicável de vendas por dia e horário.
+- Seletor por tipo de negócio com conversa de WhatsApp animada e lista do que muda.
+- Seção "Como funciona" em 3 passos.
+- FAQ com 6 perguntas reais.
+- Formulário com 3 campos obrigatórios; segmento e interesse ficam opcionais.
+
+### Alterado
+- Um único chamado à ação ("Quero minha demonstração grátis") em todo o site.
+- Painéis de exemplo marcados como "exemplo ilustrativo".
+- Planos com preço âncora ou indicação clara de onde sai o valor.
+- Nova identidade visual: azul-noite + ouro (cores do emblema), fontes Bricolage Grotesque e Instrument Sans.
+- Novos arquivos `site.css` e `site.js`. Envio de lead (Supabase + plano B WhatsApp) e telemetria mantidos sem mudança de contrato.
+
+### Removido do index
+- Referências a `styles.css` e `app.js` (arquivos mantidos no repositório para rollback).
