@@ -1,5 +1,9 @@
 # Changelog
 
+## [2.0.1] - 2026-12-10
+### Alterado
+- Seção "Quem está por trás" virou perfil de CEO: cartão de Carlos Santos (Fundador e CEO, tecnologia para negócios e IA), citação, bio e três pilares.
+
 ## [2.0.0] - 2026-12-10
 Redesign completo do site, focado em clareza (regra dos 5 segundos) e interatividade.
 
