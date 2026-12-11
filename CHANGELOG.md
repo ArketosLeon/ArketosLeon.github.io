@@ -1,5 +1,9 @@
 # Changelog
 
+## [2.0.2] - 2026-12-10
+### Corrigido
+- Botão do cabeçalho aparecia como "Demo nstração grátis" no computador.
+
 ## [2.0.1] - 2026-12-10
 ### Alterado
 - Seção "Quem está por trás" virou perfil de CEO: cartão de Carlos Santos (Fundador e CEO, tecnologia para negócios e IA), citação, bio e três pilares (visão de negócio, IA aplicada, resultado medido), sem menção à operação de TI.

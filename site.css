@@ -248,3 +248,5 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 .ceo-pilares strong{display:block;font:700 1.05rem var(--f-tit)}
 .ceo-pilares span{display:block;margin-top:6px;color:var(--tinta2);font-size:.95rem}
 @media (max-width:860px){.ceo{grid-template-columns:1fr;gap:36px}.ceo-cartao{position:static;display:grid;grid-template-columns:110px 1fr;gap:18px;align-items:center;padding:18px}.ceo-cartao figcaption{margin:0}.ceo-pilares{grid-template-columns:1fr}}
+.so-curto{display:none}
+@media (max-width:520px){.so-curto{display:inline}}

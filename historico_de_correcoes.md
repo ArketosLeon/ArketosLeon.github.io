@@ -1,5 +1,12 @@
 # Histórico de correções
 
+## 2.0.2 - 2026-12-10
+**Problema:** botão do topo mostrava "Demo nstração grátis".
+**Causa:** a palavra foi partida em "Demo" + span "nstração" dentro de um botão flex com `gap:8px`; o gap virou espaço no meio da palavra.
+**Solução:** dois rótulos inteiros ("Demonstração grátis" no computador, "Demo grátis" no celular), alternados por CSS.
+**Arquivos:** `index.html`, `site.css`, `VERSION`.
+**Impacto:** só site estático.
+
 ## 2.0.1 - 2026-12-10
 **Problema:** seção sobre o fundador pouco executiva.
 **Causa:** texto institucional curto, sem posicionamento pessoal.
