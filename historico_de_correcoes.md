@@ -1,5 +1,12 @@
 # Histórico de correções
 
+## 2.0.4 - 2026-12-27
+**Problema:** a página citava menos dados do que o Google informa coletar.
+**Causa:** texto feito antes das respostas de privacidade da App Store.
+**Solução:** incluir localização aproximada, toques, desempenho e falhas.
+**Arquivos:** `leon-biblia/privacidade.html`, `VERSION`.
+**Impacto:** só site estático.
+
 ## 2.0.3 - 2026-12-22
 **Problema:** privacidade e termos do Leon Bíblia não batiam com o app.
 **Causa:** o limite da IA passou para o servidor depois da publicação das páginas.

@@ -1,5 +1,9 @@
 # Changelog
 
+## [2.0.4] - 2026-12-27
+### Alterado
+- Leon Bíblia: a privacidade lista os dados que o Google informa coletar nos anúncios, iguais às respostas na App Store.
+
 ## [2.0.3] - 2026-12-22
 ### Corrigido
 - Leon Bíblia: a política de privacidade explica o código anônimo e a contagem de perguntas no servidor; os termos dizem até 150 perguntas por dia no Plus (antes, ilimitadas); contato arktos.leon.ia@gmail.com.
