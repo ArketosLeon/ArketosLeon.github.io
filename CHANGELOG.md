@@ -3,6 +3,7 @@
 ## [2.0.4] - 2026-12-27
 ### Alterado
 - Leon Bíblia: a privacidade lista os dados que o Google informa coletar nos anúncios, iguais às respostas na App Store.
+- Leon Bíblia: capturas de tela do app em `leon-biblia/loja`.
 
 ## [2.0.3] - 2026-12-22
 ### Corrigido
